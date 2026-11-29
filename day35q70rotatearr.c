@@ -2,29 +2,35 @@
 
 int main()
 {
-    int a[100], n, i, j, k, last; //rotate an array k positions to the right.
+    int a[100], n, k, i, j, temp;
 
-    printf("Enter the number of elements in the array: ");
     scanf("%d", &n);
 
-    for(i = 0; i < n; i++)
-        scanf("%d", &a[i]);
-
-    printf("Enter the number of positions to rotate: ");
-    scanf("%d", &k);
-
-    for(j = 0; j < k; j++)
+    for(i=0; i<n; i++)
     {
-        last = a[n-1];
-
-        for(i = n-1; i > 0; i--)
-            a[i] = a[i-1];
-
-        a[0] = last;
+        scanf("%d", &a[i]);
     }
 
-    for(i = 0; i < n; i++)
+    scanf("%d", &k);
+
+    k = k % n;
+
+    for(j=0; j<k; j++)
+    {
+        temp = a[n-1];
+
+        for(i=n-1; i>0; i--) //shift elements to the right.
+        {
+            a[i] = a[i-1];
+        }
+
+        a[0] = temp;
+    }
+
+    for(i=0; i<n; i++)
+    {
         printf("%d ", a[i]);
+    }
 
     return 0;
 }
